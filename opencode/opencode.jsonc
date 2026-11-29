@@ -3,8 +3,7 @@
   "plugins": [
     "oh-my-opencode-slim",
     "@slkiser/opencode-quota",
-    "@mohak34/opencode-notifier@latest",
-		"github:nghiant03/opencode-wakatime"
+    "@mohak34/opencode-notifier@latest"
   ],
   "skills": [
     "~/.config/opencode/skills",

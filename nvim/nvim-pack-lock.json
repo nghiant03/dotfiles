@@ -147,10 +147,6 @@
       "rev": "cc4bb3975de8835291f9bb45889e96c6b2795fc4",
       "src": "https://github.com/linux-cultist/venv-selector.nvim"
     },
-    "vim-wakatime": {
-      "rev": "98cb7a8a09f8a0cb225b5955bf491ffb9860569f",
-      "src": "https://github.com/wakatime/vim-wakatime"
-    },
     "vimtex": {
       "rev": "90cd6619728df9f6161e5691ac247f0fe3437462",
       "src": "https://github.com/lervag/vimtex"

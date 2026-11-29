@@ -41,5 +41,4 @@ return {
   github("lervag/vimtex"),
   github("nghiant03/jove.nvim"),
   github("vyfor/cord.nvim"),
-  github("wakatime/vim-wakatime"),
 }
