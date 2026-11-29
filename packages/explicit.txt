@@ -5,7 +5,6 @@ android-tools
 antigravity
 ark
 aws-cli
-backintime
 base
 base-devel
 betterbird-bin
@@ -20,7 +19,6 @@ cmake
 crush-bin
 csvkit
 cuda
-deepfilternet-ladspa
 dkms
 docker
 docker-buildx
@@ -60,6 +58,7 @@ gst-libav
 gwenview
 hexedit
 htop
+hushmic-bin
 hwinfo
 imagemagick
 inotify-tools

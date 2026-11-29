@@ -72,22 +72,10 @@ require_root() {
   exec sudo "$BASH_SOURCE" "$1"
 }
 
-install_root_backintime() {
-  require_root root-backintime
-  local source="$ROOT/backintime/root-config"
-  if [[ ! -e "$source" ]]; then
-    echo "root Back In Time config is missing at $source" >&2
-    exit 1
-  fi
-  mkdir -p /root/.config/backintime
-  ln -sfn "$source" /root/.config/backintime/config
-}
-
 link_configs() {
   mkdir -p "$HOME/.config"
   local paths=(
     autostart
-    backintime
     conda
     conky
     crush
@@ -148,14 +136,13 @@ install_system_zsh() {
 
 usage() {
   cat <<'USAGE'
-Usage: scripts/bootstrap.sh [all|aur-helper|packages|link|system-zsh|root-backintime|package-hook|export-packages]
+Usage: scripts/bootstrap.sh [all|aur-helper|packages|link|system-zsh|package-hook|export-packages]
 
 Run after creating the user in Arch install:
   scripts/bootstrap.sh aur-helper
   scripts/bootstrap.sh packages
   scripts/bootstrap.sh link
   scripts/bootstrap.sh system-zsh
-  scripts/bootstrap.sh root-backintime
 
 USAGE
 }
@@ -170,7 +157,6 @@ case "${1:-all}" in
   packages) install_packages ;;
   link) link_configs ;;
   system-zsh) install_system_zsh ;;
-  root-backintime) install_root_backintime ;;
   package-hook) install_package_hook "$@" ;;
   export-packages) export_packages ;;
   *) usage; exit 1 ;;

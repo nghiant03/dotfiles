@@ -1,5 +1,4 @@
 antigravity
-backintime
 betterbird-bin
 bibtex-tidy
 crush-bin
@@ -7,6 +6,7 @@ evdi-dkms
 furmark
 google-chrome
 google-cloud-cli
+hushmic-bin
 libfprint-cs9711-sigfm-git
 ltex-ls-plus-bin
 onlyoffice-bin

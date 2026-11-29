@@ -9,9 +9,6 @@ Personal Arch Linux configuration files managed with git.
 ├── agents/
 │   └── skills/                 # Skills for coding harness
 ├── autostart/                  # XDG/KDE startup applications
-├── backintime/
-│   ├── config                  # User Back In Time profile
-│   └── root-config             # /root/.config/backintime/config content
 ├── crush/                      # Crush config
 ├── fcitx5/                     # Input method 
 ├── git/
@@ -59,7 +56,6 @@ git clone <dotfiles-repo> ~/.config
 ~/.config/scripts/bootstrap.sh packages
 ~/.config/scripts/bootstrap.sh link
 ~/.config/scripts/bootstrap.sh system-zsh
-~/.config/scripts/bootstrap.sh root-backintime
 ~/.config/scripts/bootstrap.sh package-hook
 ```
 Refresh package manifests from the current machine:
@@ -77,7 +73,6 @@ Refresh package manifests from the current machine:
 | **packages** | Explicit native and foreign/AUR manifests; optional automatic export hook |
 | **kitty**    | Themed terminal emulator               |
 | **vim**      | Editor config                          |
-| **backup**   | User and root Back In Time profiles    |
 | **git**      | Signing and editor settings            |
 | **OpenCode** | AI assistant with plugins, presets, and skills |
 | **crush**    | AI assistant config with hooks, skills |
