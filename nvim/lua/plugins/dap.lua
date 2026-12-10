@@ -1,3 +1,5 @@
+require("plugins.theme")
+
 require("config.maps")({
   {
     "<leader>dB",

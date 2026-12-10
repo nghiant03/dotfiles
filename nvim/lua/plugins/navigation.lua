@@ -1,4 +1,5 @@
 local pickers = require("config.pickers")
+require("plugins.theme")
 
 local function extra(name, opts)
   return function()
@@ -12,9 +13,24 @@ local function builtin(name, local_opts, opts)
   end
 end
 
-require("mini.pick").setup({})
+require("aerial").setup({
+  attach_mode = "global",
+  backends = { "lsp", "treesitter", "markdown", "man" },
+  show_guides = true,
+  layout = {
+    resize_to_content = false,
+    win_opts = {
+      winhl = "Normal:NormalFloat,FloatBorder:NormalFloat,SignColumn:SignColumnSB",
+      signcolumn = "yes",
+      statuscolumn = " ",
+    },
+  },
+  guides = { mid_item = "├╴", last_item = "└╴", nested_top = "│ ", whitespace = "  " },
+})
+
 require("mini.extra").setup({})
 require("mini.files").setup({ options = { use_as_default_explorer = true } })
+require("mini.pick").setup({})
 
 require("config.maps")({
   { "<leader><space>", builtin("files"), desc = "Find Files" },
@@ -64,19 +80,4 @@ require("config.maps")({
     desc = "File Explorer",
   },
   { "<leader>cs", "<cmd>AerialToggle<cr>", desc = "Aerial: Toggle Symbols Panel" },
-})
-
-require("aerial").setup({
-  attach_mode = "global",
-  backends = { "lsp", "treesitter", "markdown", "man" },
-  show_guides = true,
-  layout = {
-    resize_to_content = false,
-    win_opts = {
-      winhl = "Normal:NormalFloat,FloatBorder:NormalFloat,SignColumn:SignColumnSB",
-      signcolumn = "yes",
-      statuscolumn = " ",
-    },
-  },
-  guides = { mid_item = "├╴", last_item = "└╴", nested_top = "│ ", whitespace = "  " },
 })

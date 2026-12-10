@@ -1,3 +1,7 @@
+require("plugins.cmp")
+require("plugins.theme")
+require("plugins.type.python")
+
 local capabilities = require("blink.cmp").get_lsp_capabilities()
 capabilities.textDocument.foldingRange = {
   dynamicRegistration = false,
@@ -6,6 +10,28 @@ capabilities.textDocument.foldingRange = {
 
 vim.lsp.config("*", {
   capabilities = capabilities,
+})
+
+vim.lsp.config("ltex_plus", {
+  filetypes = { "tex", "latex", "gitcommit" },
+  handlers = {
+    ["$/progress"] = function() end,
+  },
+  on_attach = function(_, _)
+    require("ltex_extra").setup({})
+  end,
+  settings = {
+    ltex = {
+      additionalRules = {
+        enabledPickyRules = true,
+      },
+      enabled = {
+        "tex",
+        "gitcommit",
+        "latex",
+      },
+    },
+  },
 })
 
 vim.lsp.config("lua_ls", {
@@ -37,28 +63,6 @@ vim.lsp.config("rust_analyzer", {
     ["rust_analyzer"] = {
       check = {
         command = "clippy",
-      },
-    },
-  },
-})
-
-vim.lsp.config("ltex_plus", {
-  filetypes = { "tex", "latex", "gitcommit" },
-  handlers = {
-    ["$/progress"] = function() end,
-  },
-  on_attach = function(_, _)
-    require("ltex_extra").setup({})
-  end,
-  settings = {
-    ltex = {
-      additionalRules = {
-        enabledPickyRules = true,
-      },
-      enabled = {
-        "tex",
-        "gitcommit",
-        "latex",
       },
     },
   },
@@ -176,7 +180,7 @@ vim.lsp.config("yamlls", {
   },
 })
 
-vim.lsp.enable({ "lua_ls", "pyrefly", "ruff", "rust_analyzer", "ltex_plus", "texlab", "gopls", "yamlls", "ts_ls" })
+vim.lsp.enable({ "gopls", "ltex_plus", "lua_ls", "pyrefly", "ruff", "rust_analyzer", "texlab", "ts_ls", "yamlls" })
 
 require("lspkind").init({
   -- DEPRECATED (use mode instead): enables text annotations

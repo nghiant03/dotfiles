@@ -21,9 +21,15 @@ function M.todos()
 end
 
 function M.plugins()
-  require("mini.pick").builtin.grep({ pattern = [=[["'][A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+["']]=] }, {
-    source = { cwd = vim.fn.stdpath("config") .. "/lua/plugins", name = "Plugin Specs" },
-  })
+  local path = vim.fs.joinpath(vim.fn.stdpath("config"), "pkg.json")
+  local items = {}
+  for lnum, line in ipairs(vim.fn.readfile(path)) do
+    local col = line:find('"src"%s*:')
+    if col then
+      items[#items + 1] = { text = vim.trim(line), path = path, lnum = lnum, col = col }
+    end
+  end
+  require("mini.pick").start({ source = { items = items, name = "Plugin Specs" } })
 end
 
 function M.icons()

@@ -1,10 +1,4 @@
-require("mini.icons").setup({ extension = { lock = { glyph = "", hl = "MiniIconsGrey" } } })
-require("mini.tabline").setup({})
-require("mini.notify").setup({})
-
-vim.keymap.set("n", "<leader>n", function()
-  require("mini.notify").show_history()
-end, { desc = "Notification History" })
+require("plugins.theme")
 
 require("lualine").setup({
   options = {
@@ -63,3 +57,12 @@ vim.schedule(function()
     window = { delay = 300 },
   })
 end)
+
+require("mini.icons").setup({ extension = { lock = { glyph = "", hl = "MiniIconsGrey" } } })
+require("mini.notify").setup({})
+
+vim.keymap.set("n", "<leader>n", function()
+  require("mini.notify").show_history()
+end, { desc = "Notification History" })
+
+require("mini.tabline").setup({})

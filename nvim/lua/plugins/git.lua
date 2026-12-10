@@ -1,4 +1,5 @@
 local pickers = require("config.pickers")
+require("plugins.theme")
 
 require("neogit").setup({
   integrations = { mini_pick = true, snacks = false },

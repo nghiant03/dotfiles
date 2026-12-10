@@ -1,10 +1,20 @@
-require("nvim-autopairs").setup({
-  check_ts = true,
-  ts_config = {
-    python = { "import_from_statement" },
+require("plugins.theme")
+require("plugins.treesitter")
+
+require("mini.hipatterns").setup({
+  highlighters = {
+    fixme = { pattern = "%f[%w]()FIXME()%f[%W]", group = "MiniHipatternsFixme" },
+    fix = { pattern = "%f[%w]()FIX()%f[%W]", group = "MiniHipatternsFixme" },
+    bug = { pattern = "%f[%w]()BUG()%f[%W]", group = "MiniHipatternsFixme" },
+    hack = { pattern = "%f[%w]()HACK()%f[%W]", group = "MiniHipatternsHack" },
+    warn = { pattern = "%f[%w]()WARN()%f[%W]", group = "MiniHipatternsHack" },
+    todo = { pattern = "%f[%w]()TODO()%f[%W]", group = "MiniHipatternsTodo" },
+    note = { pattern = "%f[%w]()NOTE()%f[%W]", group = "MiniHipatternsNote" },
+    perf = { pattern = "%f[%w]()PERF()%f[%W]", group = "MiniHipatternsNote" },
+    test = { pattern = "%f[%w]()TEST()%f[%W]", group = "MiniHipatternsNote" },
   },
-  disable_filetype = { "minipick" },
 })
+
 local function can_tabout(line, col, pairs)
   local char = line:sub(col + 1, col + 1)
   local before = line:sub(1, col)
@@ -51,16 +61,11 @@ vim.keymap.set("i", "<Tab>", function()
     vim.api.nvim_feedkeys(tab, "n", false)
   end
 end, { silent = true, desc = "Tab: Exit Closing Delimiter or Indent" })
-require("mini.hipatterns").setup({
-  highlighters = {
-    fixme = { pattern = "%f[%w]()FIXME()%f[%W]", group = "MiniHipatternsFixme" },
-    fix = { pattern = "%f[%w]()FIX()%f[%W]", group = "MiniHipatternsFixme" },
-    bug = { pattern = "%f[%w]()BUG()%f[%W]", group = "MiniHipatternsFixme" },
-    hack = { pattern = "%f[%w]()HACK()%f[%W]", group = "MiniHipatternsHack" },
-    warn = { pattern = "%f[%w]()WARN()%f[%W]", group = "MiniHipatternsHack" },
-    todo = { pattern = "%f[%w]()TODO()%f[%W]", group = "MiniHipatternsTodo" },
-    note = { pattern = "%f[%w]()NOTE()%f[%W]", group = "MiniHipatternsNote" },
-    perf = { pattern = "%f[%w]()PERF()%f[%W]", group = "MiniHipatternsNote" },
-    test = { pattern = "%f[%w]()TEST()%f[%W]", group = "MiniHipatternsNote" },
+
+require("nvim-autopairs").setup({
+  check_ts = true,
+  ts_config = {
+    python = { "import_from_statement" },
   },
+  disable_filetype = { "minipick" },
 })

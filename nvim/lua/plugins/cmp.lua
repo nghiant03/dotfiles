@@ -1,3 +1,6 @@
+require("plugins.ai")
+require("plugins.theme")
+
 require("blink.cmp").setup({
   keymap = {
     preset = "default",
