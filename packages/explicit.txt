@@ -48,8 +48,8 @@ geckodriver
 gimp
 git
 git-filter-repo
-github-cli
 git-lfs
+github-cli
 golangci-lint
 google-chrome
 google-cloud-cli
@@ -82,12 +82,12 @@ kcharselect
 kclock
 kcolorchooser
 kcron
-kdebugsettings
-kdeconnect
 kde-dev-scripts
 kde-dev-utils
-kdegraphics-thumbnailers
 kde-inotify-survey
+kdebugsettings
+kdeconnect
+kdegraphics-thumbnailers
 kdenetwork-filesharing
 kdenlive
 kdesdk-kio
@@ -269,8 +269,8 @@ ttf-dejavu-nerd
 ttf-envycoder-nerd
 ttf-fantasque-nerd
 ttf-firacode-nerd
-ttf-gohu-nerd
 ttf-go-nerd
+ttf-gohu-nerd
 ttf-hack-nerd
 ttf-heavydata-nerd
 ttf-iawriter-nerd

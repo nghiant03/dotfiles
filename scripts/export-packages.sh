@@ -10,6 +10,6 @@ if ! command -v pacman >/dev/null 2>&1; then
   exit 1
 fi
 
-pacman -Qqen | sort > "$PACKAGE_DIR/native.txt"
-pacman -Qqem | sort > "$PACKAGE_DIR/aur.txt"
-pacman -Qqe | sort > "$PACKAGE_DIR/explicit.txt"
+pacman -Qqen | LC_ALL=C sort > "$PACKAGE_DIR/native.txt"
+pacman -Qqem | LC_ALL=C sort > "$PACKAGE_DIR/aur.txt"
+pacman -Qqe | LC_ALL=C sort > "$PACKAGE_DIR/explicit.txt"
