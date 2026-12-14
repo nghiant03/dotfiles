@@ -48,12 +48,8 @@ install_packages() {
   "$ROOT/scripts/install-packages.sh"
 }
 
-export_packages() {
-  "$ROOT/scripts/export-packages.sh"
-}
-
 install_package_hook() {
-	require_root package-hook
+  require_root package-hook
   local target_user="${2:-${SUDO_USER:-}}"
   if [[ -z "$target_user" || "$target_user" == root ]]; then
     target_user="$(stat -c %U "$ROOT")"
@@ -93,7 +89,6 @@ link_configs() {
     speech-dispatcher
     vim
     zsh
-    kglobalshortcutsrc
     khotkeysrc
     kwinrc
     kwinrulesrc
@@ -113,12 +108,10 @@ link_configs() {
   for path in "${paths[@]}"; do
     [[ -e "$ROOT/$path" ]] && link_path "$ROOT/$path" "$HOME/.config/$path"
   done
-  local config
-  for config in kdeglobals okularpartrc; do
-    if [[ ! -e "$HOME/.config/$config" && ! -L "$HOME/.config/$config" ]]; then
-      cp "$ROOT/$config.template" "$HOME/.config/$config"
-    fi
-  done
+  "$ROOT/scripts/config-templates.sh" init
+  if [[ ! -e "$HOME/.config/okularpartrc" && ! -L "$HOME/.config/okularpartrc" ]]; then
+    cp "$ROOT/okularpartrc.template" "$HOME/.config/okularpartrc"
+  fi
 }
 
 install_system_zsh() {
@@ -136,7 +129,7 @@ install_system_zsh() {
 
 usage() {
   cat <<'USAGE'
-Usage: scripts/bootstrap.sh [all|aur-helper|packages|link|system-zsh|package-hook|export-packages]
+Usage: scripts/bootstrap.sh [all|aur-helper|packages|link|system-zsh|package-hook]
 
 Run after creating the user in Arch install:
   scripts/bootstrap.sh aur-helper
@@ -158,6 +151,5 @@ case "${1:-all}" in
   link) link_configs ;;
   system-zsh) install_system_zsh ;;
   package-hook) install_package_hook "$@" ;;
-  export-packages) export_packages ;;
   *) usage; exit 1 ;;
 esac

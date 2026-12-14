@@ -1,6 +1,11 @@
 __pycache__/
 
 # Volatile application state
+/.kdeglobals.*.tmp
+/kglobalshortcutsrc
+/.kglobalshortcutsrc.*.tmp
+/keepassxc/keepassxc.ini
+/keepassxc/.keepassxc.ini.*.tmp
 *.jupyterlab-workspace
 kdeglobals
 okularpartrc
