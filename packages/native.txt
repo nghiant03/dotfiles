@@ -45,6 +45,7 @@ git-filter-repo
 git-lfs
 github-cli
 golangci-lint
+google-cloud-cli
 gopls
 gst-libav
 gwenview
@@ -118,7 +119,6 @@ kongress
 konsole
 kontrast
 konversation
-korganizer
 krdc
 krecorder
 krita
@@ -130,8 +130,10 @@ ktouch
 ktrip
 kturtle
 kup
+kwalletmanager
 kwave
 kweather
+libfprint
 linux
 linux-firmware
 linux-headers
@@ -205,6 +207,7 @@ speech-dispatcher
 sstp-client
 starship
 sudo
+super-productivity
 svgpart
 syncthing
 tailscale

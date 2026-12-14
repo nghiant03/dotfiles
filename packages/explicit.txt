@@ -127,7 +127,6 @@ kongress
 konsole
 kontrast
 konversation
-korganizer
 krdc
 krecorder
 krita
@@ -139,9 +138,10 @@ ktouch
 ktrip
 kturtle
 kup
+kwalletmanager
 kwave
 kweather
-libfprint-cs9711-sigfm-git
+libfprint
 linux
 linux-firmware
 linux-headers
@@ -218,6 +218,7 @@ speech-dispatcher
 sstp-client
 starship
 sudo
+super-productivity
 svgpart
 syncthing
 tailscale
