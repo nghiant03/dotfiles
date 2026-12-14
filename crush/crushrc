@@ -23,3 +23,5 @@ option disable-skill false-positive-reviewer
 option disable-skill voice-preserving-rewriter
 option disable-skill preservation-verifier
 option disable-skill file-edit-in-place
+
+option ui key-glyphs true
